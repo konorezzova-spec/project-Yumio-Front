@@ -72,26 +72,27 @@ async function RecipesContent({ params, searchParams }: ManePageProps) {
   const { slug } = await params;
   const { ingredient } = await searchParams;
 
-  const categories = await fetchCategories();
-  const ingredients = await fetchingredients();
-
   const category = slug[0] === "all" ? undefined : slug[0];
   const queryClient = new QueryClient();
 
-  await queryClient.prefetchQuery({
-    queryKey: [
-      "Recipes",
-      { search: "", page: 1, perPage: 12, category, ingredient },
-    ],
-    queryFn: () =>
-      fetchRecipes({
-        search: "",
-        page: 1,
-        perPage: 12,
-        category,
-        ingredient,
-      }),
-  });
+  const [categories, ingredients] = await Promise.all([
+    fetchCategories(),
+    fetchingredients(),
+    queryClient.prefetchQuery({
+      queryKey: [
+        "Recipes",
+        { search: "", page: 1, perPage: 12, category, ingredient },
+      ],
+      queryFn: () =>
+        fetchRecipes({
+          search: "",
+          page: 1,
+          perPage: 12,
+          category,
+          ingredient,
+        }),
+    }),
+  ]);
 
   return (
     <>

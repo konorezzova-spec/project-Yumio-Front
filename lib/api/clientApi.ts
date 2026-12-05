@@ -25,10 +25,10 @@ export interface RecipesHttpResponse {
 export const fetchRecipes = async (
   fetchParams: fetchParams
 ): Promise<RecipesHttpResponse> => {
-  const response = await nextServer.get<RecipesHttpResponse>("/recipes", {
+  const { data } = await nextServer.get<RecipesHttpResponse>("/recipes", {
     params: fetchParams,
   });
-  return response.data;
+  return data;
 };
 
 // має виконувати запит для створення нового рецепта на сервері. Приймає вміст рецептa, повертає новий рецепт

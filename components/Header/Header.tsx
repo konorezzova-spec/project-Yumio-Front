@@ -49,7 +49,7 @@ export default function Header() {
       <Container className={`${css.header_container}`}>
         <Link
           className={css.home_link}
-          href="/"
+          href="/recipes/filter/all"
           aria-label="Home"
           onClick={closeMenu}
         >
