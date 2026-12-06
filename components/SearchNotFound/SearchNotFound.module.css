@@ -1,0 +1,44 @@
+.no_recipes {
+  margin: 48px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-radius: 16px;
+  padding: 40px 24px;
+  width: 100%;
+  max-width: 361px;
+  height: auto;
+  background-color: var(--light-beige);
+
+  h3 {
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 120%;
+    color: var(--black);
+    margin: 0 auto;
+    text-align: center;
+    @media screen and (min-width: 768px) {
+      max-width: 382px;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    max-width: 522px;
+  }
+  @media screen and (min-width: 1440px) {
+    max-width: 598px;
+  }
+}
+
+.link {
+  border: 1px solid var(--black);
+  border-radius: 8px;
+  padding: 16px;
+  width: 100%;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--black);
+  text-align: center;
+}

@@ -11,6 +11,7 @@ import Filters from "@/components/Filters/Filters";
 import RecipesList from "@/components/RecipesList/RecipesList";
 import { Category, Ingredient } from "@/types/recipe";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import SearchNotFound from "@/components/SearchNotFound/SearchNotFound";
 
 interface RecipesClientProps {
   categories: Category[];
@@ -28,9 +29,7 @@ export default function RecipesClient({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [searchQuery, setSearchQuery] = useState(
-    () => searchParams.get("search") ?? ""
-  );
+  const searchQuery = searchParams.get("search") ?? "";
   const [currentPage, setCurrentPage] = useState(1);
 
   const { data, error, isLoading, isError, isSuccess } = useQuery({
@@ -52,7 +51,6 @@ export default function RecipesClient({
   });
 
   const updateSearchQuery = (search: string) => {
-    setSearchQuery(search);
     setCurrentPage(1);
 
     const params = new URLSearchParams(searchParams.toString());
@@ -94,7 +92,7 @@ export default function RecipesClient({
         />
       )}
 
-      {data && data.recipes.length === 0 && <p>No Recipes found.</p>}
+      {data && data.recipes.length === 0 && <SearchNotFound />}
     </>
   );
 }
