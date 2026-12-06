@@ -44,6 +44,7 @@ export default function RecipeItem({ item }: RecipeItemProps) {
         </div>
 
         <p className={css.description}>{item.description}</p>
+        <p className={css.description}>{item.area}</p>
 
         <div className={css.btn_group}>
           <button

@@ -1,8 +1,9 @@
 .recipe_container {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   padding: 12px;
+
   font-family: var(--font-family);
   color: var(--black);
   background-color: var(--light-beige);
@@ -24,10 +25,12 @@
   position: relative;
   width: 100%;
   aspect-ratio: 25 / 17;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .image {
-  border-radius: 8px;
+  object-fit: cover;
 }
 
 .title {
@@ -36,12 +39,17 @@
   display: inline-flex;
   flex-direction: row;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 8px;
+  height: 58px;
   h3 {
-    display: inline-flex;
     font-weight: 700;
     font-size: 24px;
     line-height: 120%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
   }
 }
 
@@ -64,10 +72,11 @@
   font-weight: 400;
   font-size: 16px;
   line-height: 155%;
+  flex-grow: 1;
 
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   overflow: hidden;
 }
 
@@ -98,15 +107,18 @@
   width: 40px;
   height: 40px;
 
-  transition: border 0.2 ease;
-  transition: background-color 0.2 ease;
-  transition: box-shadow 0.2 ease;
+  transition:
+    border 0.3 ease-in-out,
+    background-color 0.3 ease-in-out,
+    box-shadow 0.3 ease-in-out,
+    color 0.3 ease-in-out;
 }
 
 .button_more:hover,
 .button_fav:hover {
   border: 1px solid var(--light-gray);
   background-color: var(--light-gray);
+  color: var(--black);
 }
 
 .button_more:active,
@@ -114,4 +126,5 @@
   box-shadow:
     0 0 0 6px rgba(78, 70, 180, 0.12),
     0 0 0 2px var(--white);
+  color: var(--black);
 }
