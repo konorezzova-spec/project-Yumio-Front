@@ -89,12 +89,19 @@
 }
 
 .filter_submit {
+  border-radius: 4px;
   background-color: transparent;
   text-decoration: underline;
   text-decoration-style: solid;
   text-decoration-color: var(--black);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+
+.filter_submit:hover,
+.filter_submit:focus {
+  background-color: transparent;
+  opacity: 0.5;
 }
 
 .filter_form_desktop {

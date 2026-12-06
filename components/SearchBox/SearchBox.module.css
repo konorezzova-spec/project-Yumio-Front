@@ -47,6 +47,7 @@
   padding: 12px;
   min-width: none;
   max-width: 329px;
+  width: 100%;
   height: 46px;
   max-height: 48px;
   background-color: var(--white);
@@ -75,6 +76,10 @@
 
 .input.invalid::placeholder {
   color: var(--red);
+}
+
+input.invalid {
+  border-color: var(--red);
 }
 
 .button {

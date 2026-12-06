@@ -85,45 +85,40 @@ export default function Filters({
       <div className={css.filter_line}>
         <p className={css.filter_recipes}>{total} recipes</p>
         <Formik initialValues={initialValues} onSubmit={handleSubmit}>
-          <div
-            className={css.filter_box}
-            style={{ display: isFilterClose ? "none" : "flex" }}
-          >
-            <Form className={css.filter_form_desktop}>
-              <button type="submit" className={css.filter_submit}>
-                Reset filters
-              </button>
+          <Form className={css.filter_form_desktop}>
+            <button type="submit" className={css.filter_submit}>
+              Reset filters
+            </button>
 
-              <Field
-                as="select"
-                name="category"
-                className={css.filter_select}
-                value={currentCategory || ""}
-                onChange={handleChange}
-              >
-                <option value="">Category</option>
-                {categories.map(category => (
-                  <option key={category._id} value={category.name}>
-                    {category.name}
-                  </option>
-                ))}
-              </Field>
-              <Field
-                as="select"
-                name="ingredient"
-                className={css.filter_select}
-                value={searchParams.get("ingredient") || ""}
-                onChange={handleChange}
-              >
-                <option value="">Ingredient</option>
-                {ingredients.map(ingredient => (
-                  <option key={ingredient._id} value={ingredient.name}>
-                    {ingredient.name}
-                  </option>
-                ))}
-              </Field>
-            </Form>
-          </div>
+            <Field
+              as="select"
+              name="category"
+              className={css.filter_select}
+              value={currentCategory || ""}
+              onChange={handleChange}
+            >
+              <option value="">Category</option>
+              {categories.map(category => (
+                <option key={category._id} value={category.name}>
+                  {category.name}
+                </option>
+              ))}
+            </Field>
+            <Field
+              as="select"
+              name="ingredient"
+              className={css.filter_select}
+              value={searchParams.get("ingredient") || ""}
+              onChange={handleChange}
+            >
+              <option value="">Ingredient</option>
+              {ingredients.map(ingredient => (
+                <option key={ingredient._id} value={ingredient.name}>
+                  {ingredient.name}
+                </option>
+              ))}
+            </Field>
+          </Form>
         </Formik>
         <button
           type="button"
