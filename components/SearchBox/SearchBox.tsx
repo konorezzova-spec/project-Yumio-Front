@@ -34,7 +34,7 @@ export default function SearchBox({ onSubmit }: SearchBoxProps) {
   };
 
   return (
-    <section className={css.section}>
+    <section id="hero" className={css.section}>
       <Container className={css.search_container}>
         <h1 className={css.header}>Plan, Cook, and Share Your Flavors</h1>
         <form action={handleSubmit} className={css.form} noValidate>

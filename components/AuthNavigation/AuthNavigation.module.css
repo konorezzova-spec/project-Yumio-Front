@@ -10,7 +10,7 @@
   letter-spacing: -0.03em;
   font-weight: 600;
   font-size: 16px;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease-in-out;
 }
 
 .avatar {
@@ -62,8 +62,9 @@
   height: 44px;
   background: var(--light-brown);
   font-family: var(--font-family);
-  transition: background-color 0.2s ease;
-  transition: box-shadow 0.2s ease;
+  transition:
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
   @media screen and (min-width: 768px) {
     width: 127px;
     height: 44px;

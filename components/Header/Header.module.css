@@ -63,7 +63,7 @@
   justify-content: center;
   align-items: center;
   background-color: transparent;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.3s ease-in-out;
   @media screen and (min-width: 768px) {
     display: none;
   }
@@ -94,7 +94,7 @@
   letter-spacing: -0.03em;
   font-weight: 600;
   font-size: 16px;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease-in-out;
   @media screen and (min-width: 768px) {
     font-size: 12px;
   }

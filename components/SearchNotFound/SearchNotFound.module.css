@@ -41,4 +41,24 @@
   font-size: 18px;
   color: var(--black);
   text-align: center;
+
+  transition:
+    border 0.3s ease-in-out,
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+}
+
+.link:hover,
+.link:hover {
+  border: 1px solid var(--light-gray);
+  background-color: var(--light-gray);
+  color: var(--black);
+}
+
+.link:active {
+  box-shadow:
+    0 0 0 6px rgba(78, 70, 180, 0.12),
+    0 0 0 2px var(--white);
+  color: var(--black);
 }

@@ -11,7 +11,11 @@ export default function Footer({ year }: FooterProps) {
   return (
     <footer className={css.footer}>
       <Container className={css.footer_container}>
-        <Link className={css.home_link} href="/" aria-label="Home">
+        <Link
+          className={css.home_link}
+          href="/recipes/filter/all#hero"
+          aria-label="Home"
+        >
           <Image
             className={css.logo}
             src="/logo.svg"
