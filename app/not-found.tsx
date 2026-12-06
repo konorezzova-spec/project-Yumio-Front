@@ -14,7 +14,7 @@ export default function NotFound() {
 
   useEffect(() => {
     // Редірект через 3 секунди
-    const timer = setTimeout(() => router.push("/"), 3000);
+    const timer = setTimeout(() => router.push("/recipes/filter/all"), 3000);
     return () => clearTimeout(timer);
   }, [router]);
 
@@ -37,7 +37,7 @@ export default function NotFound() {
         <p>You will be redirected to the home page in a few seconds…</p>
       </div>
 
-      <Link href="/">
+      <Link href="/recipes/filter/all">
         <Image
           className={css.svg}
           src={lefterrow}

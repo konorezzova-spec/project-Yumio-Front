@@ -20,11 +20,13 @@ interface FilterProps {
 interface FilterFormValues {
   category: string;
   ingredient: string;
+  popular: string;
 }
 
 const initialValues: FilterFormValues = {
   category: "",
   ingredient: "",
+  popular: "",
 };
 
 export default function Filters({
@@ -45,7 +47,6 @@ export default function Filters({
   const searchParams = useSearchParams();
   const params = new URLSearchParams(searchParams.toString());
   const search = searchParams.get("search") ?? "";
-  console.log(search);
 
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const { name, value } = event.target;

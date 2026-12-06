@@ -78,13 +78,15 @@ button {
   background-color: var(--light-brown);
   border: none;
   font-family: var(--font-family);
-  transition: background-color 0.2s ease;
-  transition: box-shadow 0.2s ease;
+  transition:
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
 }
 
 /* Enable hover only on non-touch devices */
 /* @media (hover: hover) and (pointer: fine) { */
-button:hover {
+button:hover,
+button:focus {
   background-color: var(--brown);
 }
 
