@@ -25,7 +25,6 @@ async function DynamicMarker() {
 export default function RecipePage() {
   return (
     <>
-      {" "}
       <Suspense fallback={null}>
         <DynamicMarker />
       </Suspense>

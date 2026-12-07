@@ -9,6 +9,7 @@ import { cacheLife } from "next/cache";
 import TanStackProvider from "@/components/TanstackProvider/TanstackProvider";
 import AuthProvider from "@/components/AuthProvider/AuthProvider";
 import HashScroll from "@/components/HashScroll/HashScroll";
+import { Suspense } from "react";
 
 async function getCurrentYear() {
   "use cache";
@@ -53,7 +54,9 @@ export default async function RootLayout({ children, modal }: Props) {
         <TanStackProvider>
           <AuthProvider>
             <Header />
-            <HashScroll />
+            <Suspense fallback={null}>
+              <HashScroll />
+            </Suspense>
             <main className={css.main}>{children}</main>
             {modal}
             <Footer year={await getCurrentYear()} />

@@ -49,7 +49,7 @@ export default function Header() {
       <Container className={`${css.header_container}`}>
         <Link
           className={css.home_link}
-          href="/recipes/filter/all"
+          href="/recipes/filter/all#hero"
           aria-label="Home"
           onClick={closeMenu}
         >
@@ -93,7 +93,7 @@ export default function Header() {
           <ul className={css.nav}>
             <li className={css.navItem}>
               <Link
-                href="/recipes/filter/all"
+                href="/recipes/filter/all#hero"
                 prefetch={false}
                 className={css.navLink}
               >
