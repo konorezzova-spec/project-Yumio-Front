@@ -58,8 +58,15 @@ export const deleteRecipe = async (id: RecipeId): Promise<Recipe> => {
   return response.data;
 };
 
-export const fetchRecipeById = async (id: RecipeId): Promise<Recipe> => {
-  const response = await nextServer.get<Recipe>(`/recipes/${id}`);
+type RecipeWithFavoriteStatus = Recipe & {
+  isFavorite: boolean;
+};
+export const fetchRecipeById = async (
+  id: RecipeId
+): Promise<RecipeWithFavoriteStatus> => {
+  const response = await nextServer.get<RecipeWithFavoriteStatus>(
+    `/recipes/${id}`
+  );
   return response.data;
 };
 
@@ -122,4 +129,34 @@ export const uploadImage = async (file: File): Promise<string> => {
   formData.append("file", file);
   const { data } = await nextServer.post("/upload", formData);
   return data.url;
+};
+
+type FavoriteResponse = {
+  message: string;
+  favoritesCount: number;
+};
+export const addToFavorites = async (
+  recipeId: string
+): Promise<FavoriteResponse> => {
+  const { data } = await nextServer.post(`/favorites/${recipeId}`);
+
+  return data;
+};
+
+export const fetchFavorites = async (): Promise<Recipe[]> => {
+  const { data } = await nextServer.get<Recipe[]>("/favorites");
+  return data;
+};
+
+export type RemoveFavoritesResponse = {
+  message: string;
+  favoritesCount: number;
+};
+export const removeFromFavorites = async (
+  id: RecipeId
+): Promise<RemoveFavoritesResponse> => {
+  const { data } = await nextServer.delete<RemoveFavoritesResponse>(
+    `/favorites/${id}`
+  );
+  return data;
 };

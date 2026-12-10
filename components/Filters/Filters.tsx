@@ -113,7 +113,7 @@ export default function Filters({
             >
               <option value="">Ingredient</option>
               {ingredients.map(ingredient => (
-                <option key={ingredient._id} value={ingredient.name}>
+                <option key={ingredient._id} value={ingredient._id}>
                   {ingredient.name}
                 </option>
               ))}

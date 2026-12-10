@@ -39,7 +39,7 @@
   font-size: 16px;
   line-height: 115%;
   color: var(--black);
-  background: var(--background);
+  background-color: var(--background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -63,11 +63,19 @@ a {
   text-decoration: none;
 }
 
+h1 {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 115%;
+}
+
 h2 {
+  font-family: var(--font-family);
   font-weight: 600;
   font-size: 32px;
+  line-height: 115%;
   text-align: center;
-  margin-bottom: 4px;
 }
 
 button {

@@ -1,0 +1,36 @@
+.favorite_button {
+  border-radius: 8px;
+  padding: 16px;
+  width: 100%;
+  height: 56px;
+  background-color: var(--light-brown);
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--white);
+
+  transition:
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    border 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+}
+.favorite_button:hover,
+.favorite_button:focus {
+  border: 1px solid var(--light-gray);
+  background-color: var(--light-gray);
+  color: var(--black);
+}
+
+.favorite_button:active {
+  box-shadow:
+    0 0 0 6px rgba(78, 70, 180, 0.12),
+    0 0 0 2px var(--white);
+  color: var(--black);
+}
+
+.icon {
+  margin-left: 16px;
+  stroke: currentColor;
+  fill: transparent;
+}
