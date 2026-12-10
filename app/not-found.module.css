@@ -39,8 +39,9 @@
   font-weight: 600;
   font-size: 18px;
   color: var(--white);
-  transition: background-color 0.2s ease;
-  transition: box-shadow 0.2s ease;
+  transition:
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
 }
 .not_found a:hover {
   background-color: var(--brown);
@@ -60,4 +61,8 @@
     width: 600px;
     height: 438px;
   }
+}
+
+.svg {
+  fill: currentColor;
 }

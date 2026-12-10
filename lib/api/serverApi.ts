@@ -23,17 +23,28 @@ export const fetchRecipes = async (
   return res.data;
 };
 
-export const fetchRecipeById = async (id: RecipeId): Promise<Recipe> => {
-  // Дістаємо поточні cookie
-  const cookieStore = await cookies();
-  const res = await nextServer.get<Recipe>(`/recipes/${id}`, {
-    headers: {
-      // передаємо кукі далі
-      Cookie: cookieStore.toString(),
-    },
-  });
-  return res.data;
+//Це дозволить повторно використати результат однакового виклику під час одного серверного рендерингу.
+import { cache } from "react";
+
+export type RecipeWithFavoriteStatus = Recipe & {
+  isFavorite: boolean;
 };
+export const fetchRecipeById = cache(
+  async (id: RecipeId): Promise<RecipeWithFavoriteStatus> => {
+    // Дістаємо поточні cookie
+    const cookieStore = await cookies();
+    const res = await nextServer.get<RecipeWithFavoriteStatus>(
+      `/recipes/${id}`,
+      {
+        headers: {
+          // передаємо кукі далі
+          Cookie: cookieStore.toString(),
+        },
+      }
+    );
+    return res.data;
+  }
+);
 
 export const checkServerSession = async () => {
   // Дістаємо поточні cookie
@@ -65,5 +76,15 @@ export const fetchCategories = async (): Promise<Category[]> => {
 
 export const fetchingredients = async (): Promise<Ingredient[]> => {
   const { data } = await nextServer.get<Ingredient[]>("/ingredients");
+  return data;
+};
+
+export const fetchFavorites = async (): Promise<Recipe[]> => {
+  const cookieStore = await cookies();
+  const { data } = await nextServer.get<Recipe[]>("/favorites", {
+    headers: {
+      Cookie: cookieStore.toString(),
+    },
+  });
   return data;
 };

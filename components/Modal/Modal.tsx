@@ -38,7 +38,14 @@ export default function Modal({ onClose, children }: ModalProps) {
       onClick={handleBackdropClick}
       aria-modal="true"
     >
-      <div className={css.modal}>{children}</div>
+      <div className={css.modal}>
+        <button type="button" className={css.button} onClick={onClose}>
+          <svg className={css.svg} width="24" height="24" aria-hidden="true">
+            <use href="/symbol-defs.svg#cross" />
+          </svg>
+        </button>
+        {children}
+      </div>
     </div>,
     document.body
   );

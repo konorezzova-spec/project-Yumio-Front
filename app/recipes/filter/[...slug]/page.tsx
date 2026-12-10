@@ -78,20 +78,23 @@ async function RecipesContent({ params, searchParams }: ManePageProps) {
   const [categories, ingredients] = await Promise.all([
     fetchCategories(),
     fetchingredients(),
-    queryClient.prefetchQuery({
-      queryKey: [
-        "Recipes",
-        { search: "", page: 1, perPage: 12, category, ingredient },
-      ],
-      queryFn: () =>
-        fetchRecipes({
-          search: "",
-          page: 1,
-          perPage: 12,
-          category,
-          ingredient,
-        }),
-    }),
+    queryClient
+      .query({
+        queryKey: [
+          "Recipes",
+          { search: "", page: 1, perPage: 12, category, ingredient },
+        ],
+        queryFn: () =>
+          fetchRecipes({
+            search: "",
+            page: 1,
+            perPage: 12,
+            category,
+            ingredient,
+          }),
+      })
+      //не дозволяє помилці запиту рецептів зупинити рендеринг серверної сторінки
+      .catch(() => undefined),
   ]);
 
   return (
