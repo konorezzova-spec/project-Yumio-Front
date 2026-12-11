@@ -84,7 +84,24 @@ input.invalid {
   min-width: none;
   width: 100%;
   height: 46px;
+  background-color: var(--light-brown);
+  border: none;
+  font-family: var(--font-family);
   color: var(--white);
+  transition:
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+}
+
+.button:hover,
+.button:focus {
+  background-color: var(--brown);
+}
+
+.button:active {
+  box-shadow:
+    0 0 0 6px rgba(78, 70, 180, 0.12),
+    0 0 0 2px var(--white);
   background-color: var(--light-brown);
 }
 

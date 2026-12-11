@@ -45,11 +45,13 @@
 
 .logout {
   background-color: transparent;
+  border: none;
+  transition: opacity 0.3s ease-in-out;
 }
 
 .logout:hover {
   background-color: transparent;
-  opacity: 0, 5;
+  opacity: 0.5;
 }
 
 .btn {
