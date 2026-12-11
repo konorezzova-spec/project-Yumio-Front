@@ -14,23 +14,34 @@
     box-shadow 0.3s ease-in-out,
     border 0.3s ease-in-out,
     color 0.3s ease-in-out;
+
+  @media screen and (min-width: 768px) {
+    width: 249px;
+  }
+  @media screen and (min-width: 1440px) {
+    width: 100%;
+  }
 }
+
 .favorite_button:hover,
 .favorite_button:focus {
-  border: 1px solid var(--light-gray);
-  background-color: var(--light-gray);
-  color: var(--black);
+  border: 1px solid var(--brown);
+  background-color: var(--brown);
 }
 
 .favorite_button:active {
   box-shadow:
     0 0 0 6px rgba(78, 70, 180, 0.12),
     0 0 0 2px var(--white);
-  color: var(--black);
+  background-color: var(--light-brown);
 }
 
 .icon {
   margin-left: 16px;
   stroke: currentColor;
   fill: transparent;
+}
+
+.icon_saved {
+  fill: currentColor;
 }

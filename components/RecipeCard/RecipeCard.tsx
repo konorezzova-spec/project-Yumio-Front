@@ -2,7 +2,6 @@ import { Recipe } from "@/types/recipe";
 import css from "./RecipeCard.module.css";
 import Image from "next/image";
 import clock from "/public/clock.svg";
-import favorites from "/public/favorites.svg";
 import { useRouter } from "next/navigation";
 
 interface RecipeItemProps {

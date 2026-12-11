@@ -8,7 +8,11 @@ export interface Recipe {
   description: string;
   thumb: string;
   time: number;
-  ingredients: Ingredient[];
+  ingredients: {
+    _id: string;
+    id: string;
+    measure: string;
+  }[];
   createdAt: Date;
   updatedAt: Date;
 }

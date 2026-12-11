@@ -30,21 +30,20 @@ export async function POST(request: NextRequest, { params }: Props) {
   try {
     const cookieStore = await cookies();
     const { id } = await params;
-    console.log("POST Route Handler reached:", id);
+
     const res = await api.post(
       `/favorites/${id}`,
       {},
       {
         headers: {
           Cookie: cookieStore.toString(),
-          // "Content-Type": "application/json",
+          "Content-Type": "application/json",
         },
       }
     );
 
     return NextResponse.json(res.data, { status: res.status });
   } catch (error) {
-    console.error("POST error:", error);
     return handleApiError(error);
   }
 }
@@ -53,8 +52,7 @@ export async function DELETE(request: NextRequest, { params }: Props) {
   try {
     const cookieStore = await cookies();
     const { id } = await params;
-    console.log("Cookies:", cookieStore.toString());
-    console.log("Recipe ID:", id);
+
     const res = await api.delete(`/favorites/${id}`, {
       headers: {
         Cookie: cookieStore.toString(),

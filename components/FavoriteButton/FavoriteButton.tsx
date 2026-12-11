@@ -47,8 +47,7 @@ export default function FavoriteButton({
       setShowError(true);
       return;
     }
-    console.log("recipeId:", recipeId);
-    console.log("isFavorite:", isFavorite);
+
     mutate(isFavorite ? "remove" : "add");
   };
 
@@ -66,7 +65,12 @@ export default function FavoriteButton({
         ) : (
           <>
             {isFavorite ? "Unsave" : "Save"}
-            <svg className={css.icon} width="14" height="18" aria-hidden="true">
+            <svg
+              className={`${css.icon} ${isFavorite ? css.icon_saved : ""}`}
+              width="14"
+              height="18"
+              aria-hidden="true"
+            >
               <use href="/symbol-defs.svg#favorite" />
             </svg>
           </>
