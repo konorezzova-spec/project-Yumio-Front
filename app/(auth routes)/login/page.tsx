@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { login, type LoginRequest } from "@/lib/api/clientApi";
 import css from "./LoginPage.module.css";
 import { ApiError } from "@/app/api/api";
@@ -11,12 +11,15 @@ import Link from "next/link";
 
 export default function SignIn() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
   const [error, setError] = useState("");
   // Отримуємо метод із стора
   const setUser = useAuthStore(state => state.setUser);
 
   const handleSubmit = async (formData: FormData) => {
     try {
+      setError("");
       const formValues: LoginRequest = {
         email: formData.get("email") as string,
         password: formData.get("password") as string,
@@ -25,7 +28,17 @@ export default function SignIn() {
       if (res) {
         // Записуємо користувача у глобальний стан
         setUser(res);
-        router.push("/profile");
+
+        //Для організації редіректа на попередню сторінку
+        const redirectTo = searchParams.get("redirectTo");
+
+        const destination =
+          redirectTo?.startsWith("/") && !redirectTo.startsWith("//")
+            ? redirectTo
+            : "/profile";
+
+        router.replace(destination);
+        router.refresh();
       } else {
         setError("Invalid email or password");
       }

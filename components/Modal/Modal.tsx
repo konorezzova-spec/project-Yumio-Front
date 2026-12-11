@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import css from "./Modal.module.css";
-import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 
 interface ModalProps {
@@ -25,26 +24,23 @@ export default function Modal({ children }: ModalProps) {
     };
 
     document.addEventListener("keydown", handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
-  }, []);
+  }, [router]);
 
-  return createPortal(
-    <div
-      className={css.backdrop}
-      role="dialog"
-      onClick={handleBackdropClick}
-      aria-modal="true"
-    >
-      <div className={css.modal}>
+  return (
+    <div className={css.backdrop} onClick={handleBackdropClick}>
+      <div className={css.modal} role="dialog" aria-modal="true">
         <button
           type="button"
           className={css.button}
           onClick={() => router.back()}
+          aria-label="Close modal"
         >
           <svg className={css.svg} width="24" height="24" aria-hidden="true">
             <use href="/symbol-defs.svg#cross" />
@@ -52,7 +48,6 @@ export default function Modal({ children }: ModalProps) {
         </button>
         {children}
       </div>
-    </div>,
-    document.body
+    </div>
   );
 }

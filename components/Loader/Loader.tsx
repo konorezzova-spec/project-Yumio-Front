@@ -5,7 +5,7 @@ export default function Loader() {
   return (
     <Modal>
       <div className={css.loader} role="status" aria-label="Loading" />
-      <p className={css.text}>Loading recipes, please wait...</p>;
+      <p className={css.text}>Loading recipes, please wait...</p>
     </Modal>
   );
 }
