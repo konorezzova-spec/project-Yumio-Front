@@ -84,17 +84,17 @@ button {
   align-items: center;
   cursor: pointer;
 
-  background-color: var(--light-brown);
+  /* background-color: var(--light-brown);
   border: none;
   font-family: var(--font-family);
   transition:
     background-color 0.3s ease-in-out,
-    box-shadow 0.3s ease-in-out;
+    box-shadow 0.3s ease-in-out; */
 }
 
 /* Enable hover only on non-touch devices */
 /* @media (hover: hover) and (pointer: fine) { */
-button:hover,
+/* button:hover,
 button:focus {
   background-color: var(--brown);
 }
@@ -104,7 +104,7 @@ button:active {
     0 0 0 6px rgba(78, 70, 180, 0.12),
     0 0 0 2px var(--white);
   background-color: var(--light-brown);
-}
+} */
 /* } */
 
 ul,
