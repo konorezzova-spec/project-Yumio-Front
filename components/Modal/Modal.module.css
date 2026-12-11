@@ -26,6 +26,16 @@
   background-color: transparent;
   top: 22px;
   right: 22px;
+  transition: opacity 0.3s ease-in-out;
+}
+button:hover,
+button:focus {
+  background-color: transparent;
+}
+
+button:active {
+  box-shadow: transparent;
+  background-color: transparent;
 }
 .svg {
   fill: currentColor;
