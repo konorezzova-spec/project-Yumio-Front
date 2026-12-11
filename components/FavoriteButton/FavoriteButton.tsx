@@ -78,7 +78,7 @@ export default function FavoriteButton({
         )}
       </button>
 
-      {showError && <ErrorWhileSaving />}
+      {showError && <ErrorWhileSaving onClose={() => setShowError(false)} />}
     </>
   );
 }

@@ -2,24 +2,22 @@
 
 import { useEffect } from "react";
 import css from "./Modal.module.css";
-import { useRouter } from "next/navigation";
 
 interface ModalProps {
   children: React.ReactNode;
+  onClose?: () => void;
 }
-export default function Modal({ children }: ModalProps) {
-  const router = useRouter();
-
+export default function Modal({ children, onClose }: ModalProps) {
   const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
-      router.back();
+      onClose?.();
     }
   };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        router.back();
+        onClose?.();
       }
     };
 
@@ -31,21 +29,23 @@ export default function Modal({ children }: ModalProps) {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [router]);
+  }, [onClose]);
 
   return (
     <div className={css.backdrop} onClick={handleBackdropClick}>
       <div className={css.modal} role="dialog" aria-modal="true">
-        <button
-          type="button"
-          className={css.button}
-          onClick={() => router.back()}
-          aria-label="Close modal"
-        >
-          <svg className={css.svg} width="24" height="24" aria-hidden="true">
-            <use href="/symbol-defs.svg#cross" />
-          </svg>
-        </button>
+        {onClose && (
+          <button
+            type="button"
+            className={css.button}
+            onClick={onClose}
+            aria-label="Close modal"
+          >
+            <svg className={css.svg} width="24" height="24" aria-hidden="true">
+              <use href="/symbol-defs.svg#cross" />
+            </svg>
+          </button>
+        )}
         {children}
       </div>
     </div>
