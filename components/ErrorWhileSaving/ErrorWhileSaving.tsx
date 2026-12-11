@@ -1,16 +1,11 @@
 import Modal from "@/components/Modal/Modal";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import css from "./ErrorWhileSaving.module.css";
 
 export default function ErrorWhileSaving() {
-  const router = useRouter();
-  const handleClick = () => {
-    router.back();
-  };
   return (
     <>
-      <Modal onClose={handleClick}>
+      <Modal>
         <h2 className={css.h2}>Error while saving</h2>
         <p className={css.text}>
           To save this recipe, you need to<br></br> authorize first
