@@ -3,11 +3,12 @@
 import { useAuthStore } from "@/lib/store/authStore";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { addToFavorites } from "@/lib/api/clientApi";
+import { addToFavorites, removeFromFavorites } from "@/lib/api/clientApi";
 import toast from "react-hot-toast";
 import ErrorWhileSaving from "../ErrorWhileSaving/ErrorWhileSaving";
 import css from "./FavoriteButton.module.css";
 import Loader from "../Loader/Loader";
+import { useRouter } from "next/navigation";
 
 type Props = {
   recipeId: string;
@@ -21,13 +22,19 @@ export default function FavoriteButton({
   const [isFavorite, setIsFavorite] = useState(initialIsFavorite);
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
   const [showError, setShowError] = useState(false);
+  const router = useRouter();
 
   const { mutate, isPending } = useMutation({
-    mutationFn: () => addToFavorites(recipeId),
-
-    onSuccess: data => {
-      setIsFavorite(true);
+    mutationFn: (action: "add" | "remove") => {
+      return action === "add"
+        ? addToFavorites(recipeId)
+        : removeFromFavorites(recipeId);
+    },
+    onSuccess: (data, action) => {
+      setIsFavorite(action === "add");
       toast.success(data.message);
+      // Оновлюємо серверні компоненти
+      router.refresh();
     },
 
     onError: () => {
@@ -41,9 +48,7 @@ export default function FavoriteButton({
       return;
     }
 
-    if (isFavorite) return;
-
-    mutate();
+    mutate(isFavorite ? "remove" : "add");
   };
 
   return (
@@ -52,7 +57,7 @@ export default function FavoriteButton({
         type="button"
         onClick={handleClick}
         className={css.favorite_button}
-        disabled={isPending || isFavorite}
+        disabled={isPending}
         aria-pressed={isFavorite}
       >
         {isPending ? (
@@ -60,7 +65,12 @@ export default function FavoriteButton({
         ) : (
           <>
             {isFavorite ? "Unsave" : "Save"}
-            <svg className={css.icon} width="14" height="18" aria-hidden="true">
+            <svg
+              className={`${css.icon} ${isFavorite ? css.icon_saved : ""}`}
+              width="14"
+              height="18"
+              aria-hidden="true"
+            >
               <use href="/symbol-defs.svg#favorite" />
             </svg>
           </>
