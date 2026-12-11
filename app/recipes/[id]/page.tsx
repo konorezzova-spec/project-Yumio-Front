@@ -2,7 +2,6 @@ import { fetchingredients, fetchRecipeById } from "@/lib/api/serverApi";
 import type { Metadata } from "next";
 import NotFound from "@/app/(privat routes)/profile/not-found";
 import RecipeDetails from "@/components/RecipeDetails/RecipeDetails";
-import NotFoundRecipePage from "@/components/NotFoundRecipePage/NotFoundRecipePage";
 
 export const instant = false;
 const SITE_URL = process.env.SITE_URL || "/";

@@ -55,6 +55,8 @@ export default function RecipeDetails({
           </div>
 
           <FavoriteButton
+            // Коли сервер поверне нове isFavorite, зміниться key, і React створить компонент заново з актуальним початковим значенням.
+            key={`${recipe._id}-${recipe.isFavorite}`}
             recipeId={recipe._id}
             initialIsFavorite={recipe.isFavorite}
           />

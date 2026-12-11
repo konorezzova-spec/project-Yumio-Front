@@ -20,6 +20,7 @@ export default function FavoriteButton({
   initialIsFavorite = false,
 }: Props) {
   const [isFavorite, setIsFavorite] = useState(initialIsFavorite);
+
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
   const [showError, setShowError] = useState(false);
   const router = useRouter();
