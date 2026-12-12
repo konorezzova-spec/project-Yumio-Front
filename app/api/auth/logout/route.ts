@@ -3,27 +3,28 @@ import { api } from "../../api";
 import { cookies } from "next/headers";
 import { isAxiosError } from "axios";
 import { logErrorResponse } from "../../_utils/utils";
+import { revalidatePath } from "next/cache";
 
 export async function POST() {
   try {
     const cookieStore = await cookies();
 
-    const accessToken = cookieStore.get("accessToken")?.value;
-    const refreshToken = cookieStore.get("refreshToken")?.value;
-
+    // Передаємо бекенду всі cookies, зокрема sessionId
     await api.post("auth/logout", null, {
       headers: {
-        Cookie: `accessToken=${accessToken}; refreshToken=${refreshToken}`,
+        Cookie: cookieStore.toString(),
       },
     });
 
+    // Видаляємо всі cookies авторизації
+    cookieStore.delete("sessionId");
     cookieStore.delete("accessToken");
     cookieStore.delete("refreshToken");
 
-    return NextResponse.json(
-      { message: "Logged out successfully" },
-      { status: 200 }
-    );
+    //дозволяє інвалідувати кеш усього дерева маршрутів
+    revalidatePath("/", "layout");
+
+    return new NextResponse(null, { status: 204 });
   } catch (error) {
     if (isAxiosError(error)) {
       logErrorResponse(error.response?.data);

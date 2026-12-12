@@ -15,6 +15,7 @@ export interface Recipe {
   }[];
   createdAt: Date;
   updatedAt: Date;
+  isFavorite: boolean;
 }
 
 export interface Ingredient {

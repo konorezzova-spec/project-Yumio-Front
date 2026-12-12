@@ -59,7 +59,18 @@ export default function RecipeDetails({
             key={`${recipe._id}-${recipe.isFavorite}`}
             recipeId={recipe._id}
             initialIsFavorite={recipe.isFavorite}
-          />
+            className={css.favorite_button}
+          >
+            {recipe.isFavorite ? "Unsave" : "Save"}
+            <svg
+              className={`${css.icon} ${recipe.isFavorite ? css.icon_saved : ""}`}
+              width="14"
+              height="18"
+              aria-hidden="true"
+            >
+              <use href="/symbol-defs.svg#favorite" />
+            </svg>
+          </FavoriteButton>
         </div>
 
         <ul className={css.more}>

@@ -6,24 +6,27 @@ import { useMutation } from "@tanstack/react-query";
 import { addToFavorites, removeFromFavorites } from "@/lib/api/clientApi";
 import toast from "react-hot-toast";
 import ErrorWhileSaving from "../ErrorWhileSaving/ErrorWhileSaving";
-import css from "./FavoriteButton.module.css";
 import Loader from "../Loader/Loader";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 
 type Props = {
   recipeId: string;
   initialIsFavorite?: boolean;
+  children: React.ReactNode;
+  className: string;
 };
 
 export default function FavoriteButton({
   recipeId,
   initialIsFavorite = false,
+  className,
+  children,
 }: Props) {
-  const [isFavorite, setIsFavorite] = useState(initialIsFavorite);
-
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
   const [showError, setShowError] = useState(false);
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const { mutate, isPending } = useMutation({
     mutationFn: (action: "add" | "remove") => {
@@ -31,10 +34,15 @@ export default function FavoriteButton({
         ? addToFavorites(recipeId)
         : removeFromFavorites(recipeId);
     },
-    onSuccess: (data, action) => {
-      setIsFavorite(action === "add");
+    onSuccess: async data => {
       toast.success(data.message);
-      // Оновлюємо серверні компоненти
+
+      // Інвалідуємо кеш TanStack Query та оновлюємо активні запити
+      await queryClient.invalidateQueries({
+        queryKey: ["Recipes"],
+      });
+
+      // Оновлюємо серверні компоненти Next.js
       router.refresh();
     },
 
@@ -49,7 +57,7 @@ export default function FavoriteButton({
       return;
     }
 
-    mutate(isFavorite ? "remove" : "add");
+    mutate(initialIsFavorite ? "remove" : "add");
   };
 
   return (
@@ -57,27 +65,14 @@ export default function FavoriteButton({
       <button
         type="button"
         onClick={handleClick}
-        className={css.favorite_button}
+        className={className}
         disabled={isPending}
-        aria-pressed={isFavorite}
+        aria-pressed={initialIsFavorite}
       >
-        {isPending ? (
-          <Loader />
-        ) : (
-          <>
-            {isFavorite ? "Unsave" : "Save"}
-            <svg
-              className={`${css.icon} ${isFavorite ? css.icon_saved : ""}`}
-              width="14"
-              height="18"
-              aria-hidden="true"
-            >
-              <use href="/symbol-defs.svg#favorite" />
-            </svg>
-          </>
-        )}
+        {children}
       </button>
 
+      {isPending && <Loader />}
       {showError && <ErrorWhileSaving onClose={() => setShowError(false)} />}
     </>
   );
