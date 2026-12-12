@@ -3,6 +3,7 @@ import css from "./RecipeCard.module.css";
 import Image from "next/image";
 import clock from "/public/clock.svg";
 import { useRouter } from "next/navigation";
+import FavoriteButton from "../FavoriteButton/FavoriteButton";
 
 interface RecipeItemProps {
   item: Recipe;
@@ -53,11 +54,18 @@ export default function RecipeCard({ item }: RecipeItemProps) {
           >
             Learn more
           </button>
-          <button className={css.button_fav} type="button">
-            <svg className={css.svg} width="14" height="17" aria-hidden="true">
+          <FavoriteButton
+            // Коли сервер поверне нове isFavorite, зміниться key, і React створить компонент заново з актуальним початковим значенням.
+            key={`${item._id}-${item.isFavorite}`}
+            recipeId={item._id}
+            initialIsFavorite={item.isFavorite}
+            className={`${css.button_fav} ${item.isFavorite ? css.true : ""}`}
+          >
+            {" "}
+            <svg className={css.icon} width="14" height="18" aria-hidden="true">
               <use href="/symbol-defs.svg#favorite" />
             </svg>
-          </button>
+          </FavoriteButton>
         </div>
       </li>
     </>

@@ -113,6 +113,7 @@
   padding: 8px;
   width: 40px;
   height: 40px;
+  color: var(--black);
 
   transition:
     border 0.3 ease-in-out,
@@ -127,7 +128,6 @@
 .button_fav:focus {
   border: 1px solid var(--light-gray);
   background-color: var(--light-gray);
-  color: var(--black);
 }
 
 .button_more:active,
@@ -135,5 +135,29 @@
   box-shadow:
     0 0 0 6px rgba(78, 70, 180, 0.12),
     0 0 0 2px var(--white);
-  color: var(--black);
+}
+
+.icon {
+  fill: transparent;
+  stroke: currentColor;
+}
+
+.true {
+  background-color: var(--light-brown);
+  border-color: var(--light-brown);
+  color: var(--white);
+}
+
+.true:hover,
+.true:focus {
+  background-color: var(--brown);
+  border-color: var(--brown);
+}
+
+.favorite_button:active {
+  box-shadow:
+    0 0 0 6px rgba(78, 70, 180, 0.12),
+    0 0 0 2px var(--white);
+  background-color: var(--light-brown);
+  border-color: var(--light-brown);
 }

@@ -83,6 +83,7 @@ button {
   justify-content: center;
   align-items: center;
   cursor: pointer;
+  border: none;
 
   /* background-color: var(--light-brown);
   border: none;
