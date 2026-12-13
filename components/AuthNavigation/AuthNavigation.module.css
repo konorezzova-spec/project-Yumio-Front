@@ -13,6 +13,11 @@
   transition: opacity 0.3s ease-in-out;
 }
 
+.active {
+  border-bottom: 1px solid var(--white);
+  padding: 0 0 4px;
+}
+
 .avatar {
   display: flex;
   justify-content: center;

@@ -7,8 +7,8 @@ import Container from "../Container/Container";
 import logo from "/public/logo.svg";
 import burger_menu from "/public/burger_menu.svg";
 import close from "/public/close_btn.svg";
-import { useState, useEffect } from "react";
-import AuthNavigation from "../AuthNavigation/AuthNavigation";
+import { useState, useEffect, Suspense } from "react";
+import HeaderNavigation from "./HeaderNavigation/HeaderNavigation";
 
 export default function Header() {
   const [isVisible, setIsVisible] = useState(true);
@@ -90,36 +90,17 @@ export default function Header() {
           )}
         </button>
         <nav className={css.desktopMenu}>
-          <ul className={css.nav}>
-            <li className={css.navItem}>
-              <Link
-                href="/recipes/filter/all#hero"
-                prefetch={false}
-                className={css.navLink}
-              >
-                Recipes
-              </Link>
-            </li>
-            <AuthNavigation onClick={closeMenu} />
-          </ul>
+          <Suspense fallback={null}>
+            <HeaderNavigation onClick={closeMenu} />
+          </Suspense>
         </nav>
       </Container>
 
       {isMenuOpen && (
         <nav className={css.mobileMenu} aria-hidden={!isMenuOpen}>
-          <ul className={css.nav}>
-            <li className={css.navItem}>
-              <Link
-                href="/recipes/filter/all"
-                prefetch={false}
-                className={css.navLink}
-                onClick={closeMenu}
-              >
-                Recipes
-              </Link>
-            </li>
-            <AuthNavigation onClick={closeMenu} />
-          </ul>
+          <Suspense fallback={null}>
+            <HeaderNavigation onClick={closeMenu} />
+          </Suspense>
         </nav>
       )}
     </header>

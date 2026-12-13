@@ -1,7 +1,7 @@
 "use client";
 
 import css from "./AuthNavigation.module.css";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "@/lib/store/authStore";
 import { logout } from "@/lib/api/clientApi";
 import Image from "next/image";
@@ -22,6 +22,7 @@ export default function AuthNavigation({ onClick }: AuthNavigationProps) {
   const clearIsAuthenticated = useAuthStore(
     state => state.clearIsAuthenticated
   );
+  const pathname = usePathname();
 
   const handleLogout = async () => {
     // Викликаємо logout
@@ -51,7 +52,7 @@ export default function AuthNavigation({ onClick }: AuthNavigationProps) {
             <Link
               href="/profile"
               prefetch={false}
-              className={css.navLink}
+              className={`${css.navLink} ${pathname === "/profile" ? css.active : ""}`}
               onClick={onClick}
             >
               My Profile
@@ -101,7 +102,7 @@ export default function AuthNavigation({ onClick }: AuthNavigationProps) {
         <>
           <li>
             <Link
-              className={css.navLink}
+              className={`${css.navLink} ${pathname === "/login" ? css.active : ""}`}
               href="/login"
               prefetch={false}
               onClick={onClick}
