@@ -8,10 +8,13 @@ import { ApiError } from "@/app/api/api";
 import { useAuthStore } from "@/lib/store/authStore";
 import Container from "@/components/Container/Container";
 import Link from "next/link";
+import { useQueryClient } from "@tanstack/react-query";
+import { invalidateAuthQueries } from "@/lib/query/authQueries";
 
 export default function SignIn() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const queryClient = useQueryClient();
 
   const [error, setError] = useState("");
   // Отримуємо метод із стора
@@ -29,6 +32,9 @@ export default function SignIn() {
         // Записуємо користувача у глобальний стан
         setUser(res);
 
+        //інвалідуємо дані для клієнтських компонентів
+        await invalidateAuthQueries(queryClient);
+
         //Для організації редіректа на попередню сторінку
         const redirectTo = searchParams.get("redirectTo");
 
@@ -38,6 +44,7 @@ export default function SignIn() {
             : "/profile";
 
         router.replace(destination);
+
         router.refresh();
       } else {
         setError("Invalid email or password");

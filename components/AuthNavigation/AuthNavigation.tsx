@@ -7,6 +7,7 @@ import { logout } from "@/lib/api/clientApi";
 import Image from "next/image";
 import logoutIcon from "/public/logout.svg";
 import Link from "next/link";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface AuthNavigationProps {
   onClick: () => void;
@@ -14,6 +15,7 @@ interface AuthNavigationProps {
 
 export default function AuthNavigation({ onClick }: AuthNavigationProps) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   // Отримуємо поточну сесію та юзера
   const { isAuthenticated, user } = useAuthStore();
   // Отримуємо метод очищення глобального стану
@@ -26,6 +28,16 @@ export default function AuthNavigation({ onClick }: AuthNavigationProps) {
     await logout();
     // Чистимо глобальний стан
     clearIsAuthenticated();
+
+    // Видаляємо приватні дані
+    queryClient.removeQueries({
+      queryKey: ["Favorites"],
+    });
+    // Оновлюємо список рецептів
+    await queryClient.invalidateQueries({
+      queryKey: ["Recipes"],
+    });
+
     // Виконуємо навігацію на сторінку авторизації
     onClick();
     router.push("/login");
