@@ -2,6 +2,7 @@
 
 import { useEffect, useState, startTransition } from "react";
 import { useRouter } from "next/navigation";
+import Loader from "@/components/Loader/Loader";
 
 interface Props {
   children: React.ReactNode;
@@ -24,7 +25,7 @@ export default function PublicLayout({ children }: Props) {
   return (
     <>
       {children}
-      {loading && <div>Loading...</div>}
+      {loading && <Loader />}
     </>
   );
 }

@@ -9,6 +9,7 @@ type Props = {
   children: React.ReactNode;
 };
 
+//відповідальний за початкову перевірку сесії.
 const AuthProvider = ({ children }: Props) => {
   const setUser = useAuthStore(state => state.setUser);
   const clearIsAuthenticated = useAuthStore(
