@@ -1,6 +1,9 @@
 .main_content {
   background-color: var(--background);
   padding: 91px 0;
+  h2 {
+    text-align: center;
+  }
 }
 
 .form {

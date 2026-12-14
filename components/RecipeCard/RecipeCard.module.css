@@ -100,10 +100,10 @@
   font-size: 16px;
 
   transition:
-    border 0.3 ease-in-out,
-    background-color 0.3 ease-in-out,
-    box-shadow 0.3 ease-in-out,
-    color 0.3 ease-in-out;
+    border 0.3s ease-in-out,
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    color 0.3s ease-in-out;
 }
 
 .button_fav {
@@ -116,10 +116,10 @@
   color: var(--black);
 
   transition:
-    border 0.3 ease-in-out,
-    background-color 0.3 ease-in-out,
-    box-shadow 0.3 ease-in-out,
-    color 0.3 ease-in-out;
+    border 0.3s ease-in-out,
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    color 0.3s ease-in-out;
 }
 
 .button_more:hover,

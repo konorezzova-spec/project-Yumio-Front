@@ -10,16 +10,16 @@ if (!SITE_URL) {
 }
 
 export const metadata: Metadata = {
-  title: "Recipes user profile",
+  title: "User profile",
   description: "User profile page",
   metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "Yumio",
-    description: "Profile page",
+    description: "User profile page",
     url: SITE_URL,
     images: [
       {
-        url: "/",
+        url: "https://res.cloudinary.com/rvojizer/image/upload/v1793620526/main_picture.jpg.png",
         alt: "Recipe app",
         width: 1200,
         height: 630,
