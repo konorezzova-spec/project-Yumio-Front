@@ -22,9 +22,6 @@ export default function HeaderNavigation({ onClick }: HeaderNavigationProps) {
           Recipes
         </Link>
       </li>
-      {/* 1. AuthNavItems викликає usePathname().
-    2. Якщо хук призупинить рендеринг, Suspense це перехопить.
-    3. Після отримання URL компонент відрендериться. */}
       <AuthNavigation onClick={onClick} />
     </ul>
   );

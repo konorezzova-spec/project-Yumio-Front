@@ -30,11 +30,18 @@
   stroke: currentColor;
 }
 
-.footer a {
+.link {
+  background-color: transparent;
+  color: var(--white);
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+
   transition: opacity 0.3s ease;
 }
 
-.footer a:hover {
+.link:hover {
   opacity: 0.5;
 }
 
