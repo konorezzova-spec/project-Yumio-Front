@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import css from "./Modal.module.css";
+import Portal from "../Portal/Portal";
 
 interface ModalProps {
   children: React.ReactNode;
@@ -32,6 +33,7 @@ export default function Modal({ children, onClose }: ModalProps) {
   }, [onClose]);
 
   return (
+    // <Portal>
     <div className={css.backdrop} onClick={handleBackdropClick}>
       <div className={css.modal} role="dialog" aria-modal="true">
         {onClose && (
@@ -49,5 +51,6 @@ export default function Modal({ children, onClose }: ModalProps) {
         {children}
       </div>
     </div>
+    // </Portal>
   );
 }
