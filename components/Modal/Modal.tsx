@@ -32,6 +32,7 @@ export default function Modal({ children, onClose }: ModalProps) {
   }, [onClose]);
 
   return (
+    // <Portal>
     <div className={css.backdrop} onClick={handleBackdropClick}>
       <div className={css.modal} role="dialog" aria-modal="true">
         {onClose && (
@@ -49,5 +50,6 @@ export default function Modal({ children, onClose }: ModalProps) {
         {children}
       </div>
     </div>
+    // </Portal>
   );
 }

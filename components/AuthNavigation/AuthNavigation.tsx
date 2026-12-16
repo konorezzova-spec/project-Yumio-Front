@@ -1,48 +1,25 @@
 "use client";
 
 import css from "./AuthNavigation.module.css";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useAuthStore } from "@/lib/store/authStore";
-import { logout } from "@/lib/api/clientApi";
 import Image from "next/image";
 import logoutIcon from "/public/logout.svg";
 import Link from "next/link";
-import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import LogoutMessage from "../LogoutMessage/LogoutMessage";
 
 interface AuthNavigationProps {
   onClick: () => void;
 }
 
 export default function AuthNavigation({ onClick }: AuthNavigationProps) {
-  const router = useRouter();
-  const queryClient = useQueryClient();
   // Отримуємо поточну сесію та юзера
   const { isAuthenticated, user } = useAuthStore();
-  // Отримуємо метод очищення глобального стану
-  const clearIsAuthenticated = useAuthStore(
-    state => state.clearIsAuthenticated
-  );
+  const [openModal, setOpenModal] = useState(false);
+
   const pathname = usePathname();
-
-  const handleLogout = async () => {
-    // Викликаємо logout
-    await logout();
-    // Чистимо глобальний стан
-    clearIsAuthenticated();
-
-    // Видаляємо приватні дані
-    queryClient.removeQueries({
-      queryKey: ["Favorites"],
-    });
-    // Оновлюємо список рецептів
-    await queryClient.invalidateQueries({
-      queryKey: ["Recipes"],
-    });
-
-    // Виконуємо навігацію на сторінку авторизації
-    onClick();
-    router.push("/login");
-  };
+  const closeModal = () => setOpenModal(false);
 
   return (
     <>
@@ -83,7 +60,11 @@ export default function AuthNavigation({ onClick }: AuthNavigationProps) {
             </div>
             <p className={css.userName}>{user?.name}</p>
             <div className={css.strip}></div>
-            <button type="button" onClick={handleLogout} className={css.logout}>
+            <button
+              type="button"
+              onClick={() => setOpenModal(true)}
+              className={css.logout}
+            >
               <Image alt="login out" src={logoutIcon} width={24} height={24} />
             </button>
           </li>
@@ -122,6 +103,7 @@ export default function AuthNavigation({ onClick }: AuthNavigationProps) {
           </li>
         </>
       )}
+      {openModal && <LogoutMessage onClose={closeModal} />}
     </>
   );
 }

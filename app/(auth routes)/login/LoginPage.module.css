@@ -1,8 +1,5 @@
 .main_content {
   padding: 91px 0;
-  @media screen and (min-width: 768px) {
-    padding: 177px;
-  }
 }
 
 .form {
