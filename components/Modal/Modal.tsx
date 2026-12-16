@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import css from "./Modal.module.css";
-import Portal from "../Portal/Portal";
 
 interface ModalProps {
   children: React.ReactNode;
