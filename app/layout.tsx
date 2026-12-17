@@ -8,8 +8,6 @@ import css from "./layout.module.css";
 import { cacheLife } from "next/cache";
 import TanStackProvider from "@/components/TanstackProvider/TanstackProvider";
 import AuthProvider from "@/components/AuthProvider/AuthProvider";
-import HashScroll from "@/components/HashScroll/HashScroll";
-import { Suspense } from "react";
 import { Toaster } from "react-hot-toast";
 
 async function getCurrentYear() {
@@ -55,9 +53,6 @@ export default async function RootLayout({ children, modal }: Props) {
         <TanStackProvider>
           <AuthProvider>
             <Header />
-            <Suspense fallback={null}>
-              <HashScroll />
-            </Suspense>
             <main className={css.main}>
               <Toaster position="top-center" />
               {children}
