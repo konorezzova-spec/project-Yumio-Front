@@ -10,13 +10,27 @@ export default function HashScroll() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
+    console.log("HashScroll спрацював", pathname);
+    console.log("До прокрутки:", window.scrollY);
+
     const hash = window.location.hash;
 
-    if (!hash) return;
+    requestAnimationFrame(() => {
+      if (hash) {
+        const element = document.getElementById(hash.slice(1));
 
-    const element = document.getElementById(hash.slice(1));
-
-    element?.scrollIntoView({ behavior: "smooth" });
+        element?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      } else {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: "smooth",
+        });
+      }
+    });
   }, [pathname, searchParams]);
 
   return null;

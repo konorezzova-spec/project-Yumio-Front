@@ -12,7 +12,7 @@ interface RecipeItemProps {
 export default function RecipeCard({ item }: RecipeItemProps) {
   const router = useRouter();
   const handleClick = () => {
-    router.push(`/recipes/${item._id}`);
+    router.push(`/recipes/${item._id}`, { scroll: true });
   };
   return (
     <>

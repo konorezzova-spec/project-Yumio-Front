@@ -48,7 +48,7 @@ export default function Footer({ year }: FooterProps) {
           <nav aria-label="Main Navigation">
             <ul className={css.navigation}>
               <li>
-                <Link href="/recipes/filter/all" className={css.link}>
+                <Link href="/recipes/filter/all#hero" className={css.link}>
                   Recipes
                 </Link>
               </li>
