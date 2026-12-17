@@ -3,7 +3,8 @@
   min-width: 320px;
   max-width: 393px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding-left: 16px;
+  padding-right: 16px;
 
   /* outline: 1px solid red; */
 }

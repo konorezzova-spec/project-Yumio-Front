@@ -3,9 +3,9 @@
   flex-direction: column;
   margin: 0;
   min-height: 100vh;
-  margin-top: 74px;
 }
 
 .main {
+  margin-top: 74px;
   flex-grow: 1;
 }
