@@ -1,0 +1,33 @@
+.button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  border: none;
+  border-radius: 50%;
+  background-color: var(--light-brown);
+  color: var(--white);
+
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
+}
+
+.button:hover {
+  background-color: var(--brown);
+  transform: translateY(-3px);
+}
+
+.icon {
+  fill: var(--white);
+  transform: rotate(90deg);
+}

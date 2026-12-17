@@ -9,6 +9,7 @@ import { cacheLife } from "next/cache";
 import TanStackProvider from "@/components/TanstackProvider/TanstackProvider";
 import AuthProvider from "@/components/AuthProvider/AuthProvider";
 import { Toaster } from "react-hot-toast";
+import ScrollToTop from "@/components/ScrollToTop/ScrollToTop";
 
 async function getCurrentYear() {
   "use cache";
@@ -59,6 +60,7 @@ export default async function RootLayout({ children, modal }: Props) {
             </main>
             {modal}
             <Footer year={await getCurrentYear()} />
+            <ScrollToTop />
           </AuthProvider>
         </TanStackProvider>
       </body>
